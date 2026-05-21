@@ -1,0 +1,289 @@
+/* ===========================
+   Variables & Reset
+   =========================== */
+:root {
+    --bg:          #f4f6f9;
+    --surface:     #ffffff;
+    --border:      #e2e8f0;
+    --text:        #1a202c;
+    --text-muted:  #718096;
+    --primary:     #3b82f6;
+    --primary-h:   #2563eb;
+    --warning:     #f59e0b;
+    --warning-h:   #d97706;
+    --danger:      #ef4444;
+    --danger-h:    #dc2626;
+    --secondary:   #6b7280;
+    --secondary-h: #4b5563;
+    --success-bg:  #d1fae5;
+    --success-bd:  #6ee7b7;
+    --success-txt: #065f46;
+    --error-bg:    #fee2e2;
+    --error-bd:    #fca5a5;
+    --error-txt:   #991b1b;
+    --radius:      8px;
+    --shadow:      0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md:   0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.container-sm {
+    max-width: 560px;
+}
+
+/* ===========================
+   Page Header
+   =========================== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.page-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* ===========================
+   Card
+   =========================== */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ===========================
+   Alerts
+   =========================== */
+.alert {
+    padding: .85rem 1.1rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    margin-bottom: 1.25rem;
+    font-size: .9rem;
+}
+
+.alert ul { padding-left: 1.2rem; }
+.alert ul li { margin-top: .25rem; }
+
+.alert-success {
+    background: var(--success-bg);
+    border-color: var(--success-bd);
+    color: var(--success-txt);
+}
+
+.alert-error {
+    background: var(--error-bg);
+    border-color: var(--error-bd);
+    color: var(--error-txt);
+}
+
+/* ===========================
+   Table
+   =========================== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+
+.table thead {
+    background: #f8fafc;
+    border-bottom: 2px solid var(--border);
+}
+
+.table th {
+    padding: .85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-muted);
+}
+
+.table td {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+
+.table tbody tr:hover { background: #f8fafc; }
+
+.actions { display: flex; gap: .5rem; }
+
+/* ===========================
+   Buttons
+   =========================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .55rem 1.1rem;
+    font-size: .875rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn-primary   { background: var(--primary);   color: #fff; }
+.btn-primary:hover   { background: var(--primary-h); }
+
+.btn-warning   { background: var(--warning);   color: #fff; }
+.btn-warning:hover   { background: var(--warning-h); }
+
+.btn-danger    { background: var(--danger);    color: #fff; }
+.btn-danger:hover    { background: var(--danger-h); }
+
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-secondary:hover { background: var(--secondary-h); }
+
+.btn-sm { padding: .35rem .75rem; font-size: .8rem; }
+
+/* ===========================
+   Forms
+   =========================== */
+.card form { padding: 1.5rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: .875rem;
+    margin-bottom: .4rem;
+    color: var(--text);
+}
+
+.form-control {
+    width: 100%;
+    padding: .6rem .85rem;
+    font-size: .9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control:disabled {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.form-hint {
+    display: block;
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-top: .3rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+/* ===========================
+   Empty State
+   =========================== */
+.empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.empty-state p { margin-bottom: 1rem; font-size: 1rem; }
+
+/* ===========================
+   Modal
+   =========================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    max-width: 420px;
+    width: 100%;
+    animation: popIn .2s ease;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.95) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1)  translateY(0); }
+}
+
+.modal h2 { font-size: 1.15rem; margin-bottom: .6rem; }
+.modal p  { color: var(--text-muted); margin-bottom: 1.5rem; font-size: .9rem; }
+
+.modal-actions { display: flex; gap: .75rem; }
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 640px) {
+    .table th:nth-child(1),
+    .table td:nth-child(1) { display: none; }
+
+    .page-header h1 { font-size: 1.3rem; }
+
+    .actions { flex-wrap: wrap; }
+}
